@@ -19,3 +19,5 @@
   pager = bat
 [init]
 	defeaultBranch = main
+[push]
+	autoSetupRemote = true
