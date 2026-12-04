@@ -1,14 +1,13 @@
 # Detect OS and set platform-specific paths
 if [[ "$(uname)" == "Darwin" ]]; then
-    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOMEBREW_PREFIX/bin:$HOME/Library/Python/2.7/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
     FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:${FPATH}"
     _P10K="$HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme"
     _ZSH_AUTOSUGGEST="$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
     ZSH_HIGHLIGHT_HIGHLIGHTERS_DIR="$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/highlighters"
     _ANTIDOTE="$HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh"
     _ZSH_SYNTAX_HIGHLIGHT="$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-    export HOMEBREW_NO_AUTO_UPDATE=1
-    export HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1
+    export HOMEBREW_NO_ENV_HINTS=1
 else
     export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/rocm/bin"
     _P10K="/usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme"
