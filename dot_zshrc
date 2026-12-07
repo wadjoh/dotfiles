@@ -1,6 +1,6 @@
 # Detect OS and set platform-specific paths
 if [[ "$(uname)" == "Darwin" ]]; then
-    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/share/pnpm/bin"
     FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:${FPATH}"
     _P10K="$HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme"
     _ZSH_AUTOSUGGEST="$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
@@ -9,7 +9,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
     _ZSH_SYNTAX_HIGHLIGHT="$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
     export HOMEBREW_NO_ENV_HINTS=1
 else
-    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/rocm/bin"
+    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/rocm/bin:$HOME/.local/share/pnpm/bin"
     _P10K="/usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme"
     _ZSH_AUTOSUGGEST="/usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
     ZSH_HIGHLIGHT_HIGHLIGHTERS_DIR="/usr/share/zsh/plugins/zsh-syntax-highlighting/highlighters"
