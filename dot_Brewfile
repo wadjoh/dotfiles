@@ -8,25 +8,17 @@ brew "curl"
 brew "eza"
 brew "fzf"
 brew "git"
-brew "jless"
 brew "jq"
 brew "micro"
 brew "mise"
-brew "pnpm"
 brew "powerlevel10k"
 brew "tealdeer"
 brew "vivid"
 brew "zoxide"
 brew "zsh"
-brew "zsh-autosuggestions"
-brew "zsh-syntax-highlighting"
 cask "bluesnooze" if OS.mac?
-cask "discord"
 cask "ghostty"
 cask "hiddenbar" if OS.mac?
-cask "iterm2" if OS.mac?
 cask "itsycal" if OS.mac?
 cask "middleclick" if OS.mac?
-cask "viscosity" if OS.mac?
-cask "visual-studio-code"
 cask "zen"
