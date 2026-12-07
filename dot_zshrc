@@ -150,4 +150,7 @@ alias doco="docker compose"
 # --- actually not sure if I need this but keeping here just in case ---
 zstyle ':bracketed-paste-magic' active-widgets '.self-*'
 
+# Fix syntax highlighting on paste
+zle_highlight+=(paste:none)
+
 eval "$(chezmoi completion zsh)"
