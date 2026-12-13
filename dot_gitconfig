@@ -9,8 +9,6 @@
   helper = !/usr/bin/gh auth git-credential
 [credential]
   helper = store
-[push]
-  autoSetupRemote = true
 [alias]
   stashs = stash push -S
 [sequence]
