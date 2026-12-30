@@ -76,10 +76,6 @@ Two repos cannot manage the same file. mise reports the conflict and writes noth
 4. Run `chezmoi purge` to delete the old chezmoi source and state, then uninstall chezmoi.
 5. Delete the files chezmoi copied into your home directory, which `chezmoi purge` leaves behind: `~/README.md`, `~/CLAUDE.md`, `~/.Brewfile`, `~/.vscode.Brewfile`, `~/.config/vscode`, `~/.config/iterm`, and the VS Code and iTerm2 links under `~/Library`.
 
-## Optional
-
-`sh ~/code/dotfiles/scripts/keyd-setup.sh` remaps keys on CachyOS to behave like macOS.
-
 ## Font
 
 [MonoLisa](https://www.monolisa.dev/), patched with [Nerd Font icons](https://github.com/daylinmorgan/monolisa-nerdfont-patch).
