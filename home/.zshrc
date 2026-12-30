@@ -1,6 +1,7 @@
 # Detect OS and set platform-specific paths
 if [[ "$(uname)" == "Darwin" ]]; then
-    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/share/pnpm/bin"
+    export HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+    export PATH="$HOME/bin:/usr/local/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/share/pnpm/bin"
     FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:${FPATH}"
     _P10K="$HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme"
     _ZSH_AUTOSUGGEST="$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
@@ -87,12 +88,6 @@ unsetopt share_history
 # Load bash profile
 [[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'
 
-# iterm2 shell integration
-if [[ -n "$ITERM_SESSION_ID" ]]; then
-  # shellcheck disable=SC1091
-  test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-fi
-
 # Load machine specific .zshrc (this should be made so it wont source itself and cause infinite loop)
 # shellcheck disable=SC1090
 [ -f ~/.custom.zshrc ] && source ~/.custom.zshrc
@@ -101,8 +96,6 @@ fi
 autoload -Uz replace-string
 zle -N replace-string
 bindkey '^X^R' replace-string
-
-git config --global push.autoSetupRemote true
 
 ######
 # BEGIN: Custom aliases/commands
@@ -152,5 +145,3 @@ zstyle ':bracketed-paste-magic' active-widgets '.self-*'
 
 # Fix syntax highlighting on paste
 zle_highlight+=(paste:none)
-
-eval "$(chezmoi completion zsh)"

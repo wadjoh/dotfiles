@@ -1,0 +1,65 @@
+min_version = "2026.12.21"
+
+[dotfile_groups.personal]
+root = "~/code/dotfiles/home"
+exclude = [".DS_Store"]
+
+[bootstrap.packages]
+# A bare name installs with pacman on CachyOS and brew on macOS.
+atuin = "latest"
+bat = "latest"
+bat-extras = "latest"
+coreutils = "latest"
+curl = "latest"
+eza = "latest"
+fzf = "latest"
+gh = { names = { pacman = "github-cli" } }
+git = "latest"
+jq = "latest"
+micro = "latest"
+mise = "latest"
+powerlevel10k = { names = { pacman = "zsh-theme-powerlevel10k" } }
+ripgrep = "latest"
+tealdeer = "latest"
+vivid = "latest"
+zoxide = "latest"
+zsh = "latest"
+zsh-autosuggestions = "latest"
+
+"aur:git-interactive-rebase-tool" = { os = "linux" }
+"aur:zsh-antidote" = { os = "linux" }
+"pacman:docker" = { os = "linux" }
+"pacman:docker-compose" = { os = "linux" }
+"pacman:ghostty" = { os = "linux" }
+"pacman:openssh" = { os = "linux" }
+"pacman:ufw" = { os = "linux" }
+"pacman:zen-browser-bin" = { os = "linux" }
+
+# mise can run brew on Linux too, so each entry needs `os`.
+"brew:antidote" = { os = "macos" }
+"brew:git-interactive-rebase-tool" = { os = "macos" }
+"brew-cask:bluesnooze" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:hiddenbar" = { os = "macos" }
+"brew-cask:itsycal" = { os = "macos" }
+"brew-cask:middleclick" = { os = "macos" }
+"brew-cask:zen" = { os = "macos" }
+
+# Keep apps you installed by hand, and let `brew upgrade` see casks mise installs.
+[bootstrap.brew]
+adopt = true
+homebrew_metadata = true
+
+[bootstrap.user]
+login_shell = "{% if os() == 'macos' %}/bin/zsh{% else %}/usr/bin/zsh{% endif %}"
+
+[bootstrap.settings.macos.defaults]
+NSGlobalDomain = { AppleShowAllExtensions = true, NSDocumentSaveNewDocumentsToCloud = false }
+"com.apple.AppleMultitouchTrackpad" = { TrackpadThreeFingerDrag = true }
+"com.apple.dock" = { "scroll-to-open" = true, "expose-group-apps" = true }
+"com.apple.finder" = { FXPreferredViewStyle = "clmv", _FXSortFoldersFirst = true, FXEnableExtensionChangeWarning = false }
+"com.apple.screencapture" = { "show-thumbnail" = false }
+"art.ginzburg.MiddleClick" = { fingers = 4 }
+
+[bootstrap.hooks]
+final = "sh ~/code/dotfiles/scripts/enable-services.sh"
