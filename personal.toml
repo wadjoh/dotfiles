@@ -1,0 +1,66 @@
+# Personal setup, read by mise through a link in ~/.config/mise/conf.d/.
+# The repo must live at ~/code/dotfiles.
+min_version = "2026.12.21"
+
+# Every file under home/ is linked to the same path under ~.
+[dotfile_groups.personal]
+root = "~/code/dotfiles/home"
+exclude = [".DS_Store"]
+
+[bootstrap.packages]
+# A bare name installs with pacman on CachyOS and brew on macOS.
+atuin = "latest"
+bat = "latest"
+bat-extras = "latest"
+coreutils = "latest"
+curl = "latest"
+eza = "latest"
+fzf = "latest"
+gh = { names = { pacman = "github-cli" } }
+git = "latest"
+jq = "latest"
+micro = "latest"
+mise = "latest"
+powerlevel10k = { names = { pacman = "zsh-theme-powerlevel10k" } }
+ripgrep = "latest"
+tealdeer = "latest"
+vivid = "latest"
+zoxide = "latest"
+zsh = "latest"
+zsh-autosuggestions = "latest"
+zsh-syntax-highlighting = "latest"
+
+# CachyOS. These are skipped on macOS, which has no pacman.
+"aur:git-interactive-rebase-tool" = "latest"
+"aur:zsh-antidote" = "latest"
+"pacman:docker" = "latest"
+"pacman:docker-compose" = "latest"
+"pacman:ghostty" = "latest"
+"pacman:openssh" = "latest"
+"pacman:ufw" = "latest"
+"pacman:zen-browser-bin" = "latest"
+
+# macOS. mise can run brew on Linux too, so each entry needs `os`.
+"brew:antidote" = { os = "macos" }
+"brew:git-interactive-rebase-tool" = { os = "macos" }
+"brew-cask:bluesnooze" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:hiddenbar" = { os = "macos" }
+"brew-cask:itsycal" = { os = "macos" }
+"brew-cask:middleclick" = { os = "macos" }
+"brew-cask:zen" = { os = "macos" }
+
+[bootstrap.user]
+login_shell = "{% if os() == 'macos' %}/bin/zsh{% else %}/usr/bin/zsh{% endif %}"
+
+# mise does not restart apps: run `killall Dock Finder` after a change.
+[bootstrap.settings.macos.defaults]
+NSGlobalDomain = { AppleShowAllExtensions = true, NSDocumentSaveNewDocumentsToCloud = false }
+"com.apple.AppleMultitouchTrackpad" = { TrackpadThreeFingerDrag = true }
+"com.apple.dock" = { "scroll-to-open" = true, "expose-group-apps" = true }
+"com.apple.finder" = { FXPreferredViewStyle = "clmv", _FXSortFoldersFirst = true, FXEnableExtensionChangeWarning = false }
+"com.apple.screencapture" = { "show-thumbnail" = false }
+"com.rouge41.middleClick" = { fingers = 4 }
+
+[bootstrap.hooks]
+final = "sh ~/code/dotfiles/scripts/arch-setup.sh"

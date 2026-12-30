@@ -1,6 +1,7 @@
 # Detect OS and set platform-specific paths
 if [[ "$(uname)" == "Darwin" ]]; then
-    export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/share/pnpm/bin"
+    export HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+    export PATH="$HOME/bin:/usr/local/bin:$HOMEBREW_PREFIX/bin:$HOMEBREW_PREFIX/sbin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/share/pnpm/bin"
     FPATH="$HOMEBREW_PREFIX/share/zsh/site-functions:${FPATH}"
     _P10K="$HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme"
     _ZSH_AUTOSUGGEST="$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
@@ -96,8 +97,6 @@ autoload -Uz replace-string
 zle -N replace-string
 bindkey '^X^R' replace-string
 
-git config --global push.autoSetupRemote true
-
 ######
 # BEGIN: Custom aliases/commands
 ######
@@ -146,5 +145,3 @@ zstyle ':bracketed-paste-magic' active-widgets '.self-*'
 
 # Fix syntax highlighting on paste
 zle_highlight+=(paste:none)
-
-eval "$(chezmoi completion zsh)"

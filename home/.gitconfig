@@ -3,10 +3,10 @@
   email = wadej93@gmail.com
 [credential "https://github.com"]
   helper =
-  helper = !/usr/bin/gh auth git-credential
+  helper = !gh auth git-credential
 [credential "https://gist.github.com"]
   helper =
-  helper = !/usr/bin/gh auth git-credential
+  helper = !gh auth git-credential
 [credential]
   helper = store
 [alias]
@@ -19,3 +19,6 @@
 	defeaultBranch = main
 [push]
 	autoSetupRemote = true
+[include]
+	# Per-machine or work settings. Git skips the file when it is missing.
+	path = ~/.config/git/local.gitconfig

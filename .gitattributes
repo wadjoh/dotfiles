@@ -1,2 +1,1 @@
-dot_zshrc linguist-language=shell
-dot_Brewfile linguist-language=ruby
+home/.zshrc linguist-language=shell
