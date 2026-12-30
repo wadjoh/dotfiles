@@ -22,3 +22,6 @@
 [include]
 	# Git skips the file when it is missing.
 	path = ~/.config/git/local.gitconfig
+# Last, so this public repo never gets the email local.gitconfig sets.
+[includeIf "gitdir:~/code/dotfiles/"]
+	path = ~/.config/git/personal.gitconfig

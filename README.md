@@ -64,7 +64,7 @@ These files in its `home/` tree are picked up with no change here:
 |---|---|
 | `.custom.zshrc` | Sourced near the end of `.zshrc` |
 | `.config/zsh/conf.d/*.zsh` | Sourced before the first prompt, so only in interactive shells. Put `PATH` and environment variables in `.custom.zshrc` |
-| `.config/git/local.gitconfig` | Included last, so it overrides `.gitconfig` |
+| `.config/git/local.gitconfig` | Overrides `.gitconfig`, except that commits to this repo keep the personal email |
 
 Two repos cannot manage the same file. mise reports the conflict and writes nothing.
 
