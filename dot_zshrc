@@ -87,12 +87,6 @@ unsetopt share_history
 # Load bash profile
 [[ -e ~/.profile ]] && emulate sh -c 'source ~/.profile'
 
-# iterm2 shell integration
-if [[ -n "$ITERM_SESSION_ID" ]]; then
-  # shellcheck disable=SC1091
-  test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-fi
-
 # Load machine specific .zshrc (this should be made so it wont source itself and cause infinite loop)
 # shellcheck disable=SC1090
 [ -f ~/.custom.zshrc ] && source ~/.custom.zshrc
