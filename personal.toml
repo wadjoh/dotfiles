@@ -1,8 +1,5 @@
-# Personal setup, read by mise through a link in ~/.config/mise/conf.d/.
-# The repo must live at ~/code/dotfiles.
 min_version = "2026.12.21"
 
-# Every file under home/ is linked to the same path under ~.
 [dotfile_groups.personal]
 root = "~/code/dotfiles/home"
 exclude = [".DS_Store"]
@@ -28,19 +25,17 @@ vivid = "latest"
 zoxide = "latest"
 zsh = "latest"
 zsh-autosuggestions = "latest"
-zsh-syntax-highlighting = "latest"
 
-# CachyOS. These are skipped on macOS, which has no pacman.
-"aur:git-interactive-rebase-tool" = "latest"
-"aur:zsh-antidote" = "latest"
-"pacman:docker" = "latest"
-"pacman:docker-compose" = "latest"
-"pacman:ghostty" = "latest"
-"pacman:openssh" = "latest"
-"pacman:ufw" = "latest"
-"pacman:zen-browser-bin" = "latest"
+"aur:git-interactive-rebase-tool" = { os = "linux" }
+"aur:zsh-antidote" = { os = "linux" }
+"pacman:docker" = { os = "linux" }
+"pacman:docker-compose" = { os = "linux" }
+"pacman:ghostty" = { os = "linux" }
+"pacman:openssh" = { os = "linux" }
+"pacman:ufw" = { os = "linux" }
+"pacman:zen-browser-bin" = { os = "linux" }
 
-# macOS. mise can run brew on Linux too, so each entry needs `os`.
+# mise can run brew on Linux too, so each entry needs `os`.
 "brew:antidote" = { os = "macos" }
 "brew:git-interactive-rebase-tool" = { os = "macos" }
 "brew-cask:bluesnooze" = { os = "macos" }
@@ -50,17 +45,21 @@ zsh-syntax-highlighting = "latest"
 "brew-cask:middleclick" = { os = "macos" }
 "brew-cask:zen" = { os = "macos" }
 
+# Keep apps you installed by hand, and let `brew upgrade` see casks mise installs.
+[bootstrap.brew]
+adopt = true
+homebrew_metadata = true
+
 [bootstrap.user]
 login_shell = "{% if os() == 'macos' %}/bin/zsh{% else %}/usr/bin/zsh{% endif %}"
 
-# mise does not restart apps: run `killall Dock Finder` after a change.
 [bootstrap.settings.macos.defaults]
 NSGlobalDomain = { AppleShowAllExtensions = true, NSDocumentSaveNewDocumentsToCloud = false }
 "com.apple.AppleMultitouchTrackpad" = { TrackpadThreeFingerDrag = true }
 "com.apple.dock" = { "scroll-to-open" = true, "expose-group-apps" = true }
 "com.apple.finder" = { FXPreferredViewStyle = "clmv", _FXSortFoldersFirst = true, FXEnableExtensionChangeWarning = false }
 "com.apple.screencapture" = { "show-thumbnail" = false }
-"com.rouge41.middleClick" = { fingers = 4 }
+"art.ginzburg.MiddleClick" = { fingers = 4 }
 
 [bootstrap.hooks]
-final = "sh ~/code/dotfiles/scripts/arch-setup.sh"
+final = "sh ~/code/dotfiles/scripts/enable-services.sh"

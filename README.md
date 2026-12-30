@@ -63,20 +63,22 @@ These files in its `home/` tree are picked up with no change here:
 | File | Effect |
 |---|---|
 | `.custom.zshrc` | Sourced near the end of `.zshrc` |
-| `.config/zsh/conf.d/*.zsh` | Sourced before the first prompt |
+| `.config/zsh/conf.d/*.zsh` | Sourced before the first prompt, so only in interactive shells. Put `PATH` and environment variables in `.custom.zshrc` |
 | `.config/git/local.gitconfig` | Included last, so it overrides `.gitconfig` |
 
 Two repos cannot manage the same file. mise reports the conflict and writes nothing.
 
 ## Move a machine off chezmoi
 
-1. Set up the machine with the steps above, using `mise bootstrap --force-dotfiles`.
-2. Open a new shell and check that it works.
-3. Run `chezmoi purge` to delete the old chezmoi source and state, then uninstall chezmoi.
+1. If `~/code/dotfiles` already exists, move it aside. History was rewritten, so clone again and never push from or pull into an old clone.
+2. Set up the machine with the steps above, using `mise bootstrap --force-dotfiles`.
+3. Open a new shell and check that it works.
+4. Run `chezmoi purge` to delete the old chezmoi source and state, then uninstall chezmoi.
+5. Delete the files chezmoi copied into your home directory, which `chezmoi purge` leaves behind: `~/README.md`, `~/CLAUDE.md`, `~/.Brewfile`, `~/.vscode.Brewfile`, `~/.config/vscode`, `~/.config/iterm`, and the VS Code and iTerm2 links under `~/Library`.
 
 ## Optional
 
-`sh scripts/keyd-setup.sh` remaps keys on CachyOS to behave like macOS.
+`sh ~/code/dotfiles/scripts/keyd-setup.sh` remaps keys on CachyOS to behave like macOS.
 
 ## Font
 

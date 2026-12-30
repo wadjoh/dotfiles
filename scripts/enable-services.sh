@@ -1,5 +1,4 @@
 #!/bin/sh
-# Server services and groups. Runs after `mise bootstrap` and does nothing when already set up.
 set -eu
 command -v pacman >/dev/null || exit 0
 
@@ -12,4 +11,4 @@ fi
 systemctl is-active -q docker || sudo systemctl enable --now docker
 
 # Takes effect after the next login.
-id -nG | grep -qw docker || sudo usermod -aG docker "$(id -un)"
+id -nG "$(id -un)" | grep -qw docker || sudo usermod -aG docker "$(id -un)"
