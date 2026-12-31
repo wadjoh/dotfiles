@@ -69,7 +69,7 @@ antidote load "${ZDOTDIR:-$HOME}"/.zsh_plugins.txt
 eval "$(mise activate zsh)"
 
 # Load zoxide
-eval "$(zoxide init zsh)"
+eval "$(zoxide init zsh --cmd cd)"
 
 # fzf multi mode https://github.com/junegunn/fzf.vim/issues/483#issuecomment-907779983
 export FZF_DEFAULT_OPTS='--multi --no-height --extended'
@@ -129,8 +129,6 @@ alias ".ls"='/bin/ls -G'
 alias ls='eza --icons --group-directories-first --git --dereference --all --hyperlink=auto'
 alias lsa='ls -lah'
 alias lst='ls -T --level 2'
-
-alias cd="z"
 
 alias doco="docker compose"
 

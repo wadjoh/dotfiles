@@ -2,9 +2,8 @@ theme = Rose Pine
 font-family = MonoLisa Nerd Font
 font-thicken = true
 font-thicken-strength = 255
-adjust-cell-width = -1
-background-opacity = 0.9
-background-blur = 20
+background-opacity = 0.8
+background-blur = macos-glass-regular
 window-save-state = always
 shell-integration = zsh
 macos-titlebar-style = tabs
@@ -12,3 +11,5 @@ macos-icon = holographic
 keybind = super+shift+up=jump_to_prompt:-1
 keybind = super+shift+down=jump_to_prompt:1
 keybind = super+k=clear_screen
+scrollback-limit = 250000000
+
